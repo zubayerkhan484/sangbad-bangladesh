@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>সংবাদ বাংলাদেশ</title>
-<meta name="description" content="১৯৪৫ থেকে ২০২৬ সালের বাংলাদেশের গুরুত্বপূর্ণ খবরের আর্কাইভ, সূত্রসহ।">
+<meta name="description" content="১৯৪৫ থেকে আজ পর্যন্ত বাংলাদেশের গুরুত্বপূর্ণ খবরের আর্কাইভ, সূত্রসহ।">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -12,16 +12,13 @@
 <body>
 <a class="skip" href="#main">মূল লেখায় যান</a>
 <header>
+  <div class="top"><span id="today"></span><form id="find" role="search"><input id="fq" type="search" aria-label="খবর খুঁজুন" placeholder="খবর খুঁজুন"><button>খুঁজুন</button></form><button id="theme" type="button">গাঢ় রং</button></div>
   <a class="brand" href="#/">সংবাদ বাংলাদেশ</a>
-  <p>১৯৪৫ থেকে আজ: খবরের আর্কাইভ</p>
-  <button id="theme" type="button">গাঢ় রং</button>
+  <nav id="cats" aria-label="বিভাগ"></nav>
 </header>
+<div class="shell"><nav id="periods" aria-label="সময়কাল"></nav><main id="main" tabindex="-1"><p>খবর আনা হচ্ছে…</p></main></div>
 <div id="live"><span role="status"></span><button id="refresh" type="button">এখনই হালনাগাদ করুন</button></div>
-<div class="shell">
-  <nav id="periods" aria-label="সময়কাল"></nav>
-  <main id="main" tabindex="-1"><p>খবর আনা হচ্ছে…</p></main>
-</div>
-<footer>এটি ব্যক্তিগত উদ্যোগে তৈরি আর্কাইভ, কোনো সংবাদপত্র নয়। তথ্যের মূল সূত্র প্রতিটি সময়কালের "সূত্র" পাতায় আছে।</footer>
+<footer><b>সংবাদ বাংলাদেশ</b><p>এটি ব্যক্তিগত উদ্যোগে তৈরি আর্কাইভ, কোনো সংবাদপত্র নয়। তথ্যের মূল সূত্র প্রতিটি সময়কালের "সূত্র" পাতায় আছে। "কাল্পনিক" চিহ্ন দেওয়া লেখাগুলো বানানো গল্প।</p></footer>
 <noscript>এই আর্কাইভ দেখতে JavaScript চালু থাকতে হবে।</noscript>
 <script src="docs.js"></script><script src="parse.js"></script><script src="app.js"></script>
 </body>

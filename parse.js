@@ -16,12 +16,19 @@ function parseDoc(text,key){
  };
  var hash=function(s){for(var a=0xdeadbeef,b=0x41c6ce57,i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);return ('0000000'+(a>>>0).toString(16)).slice(-8)};
+ var IM={};
+ text=text.replace(/^\s*\[(image\d+)\]:\s*<?(data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+)>?\s*$/gm,function(_,k,u){IM[k]=u;return ''});
+ var IMG=/!\[[^\]]*\](?:\[(image\d+)\]|\((https:\/\/[^\s()"<>]+)\))/g;
  var LI=/^\s*([-*+]|\d+[.)])\s+(.*)$/;
  function body(L){
   var o=[],i=0,m;
   while(i<L.length){
    var l=L[i].trim();
-   if(!l||/^!\[/.test(l)||/^\[image\d+\]:/.test(l)||/^(\*\s*\*\s*\*|---+)$/.test(l)){i++;continue}
+   if(/!\[[^\]]*\][\[(]/.test(l)){
+    IMG.lastIndex=0;while((m=IMG.exec(l))){var u=m[1]?IM[m[1]]:m[2];if(u)o.push('<figure><img src="'+h(u)+'" alt=""></figure>')}
+    l=l.replace(IMG,'').replace(/\*\*/g,'').trim();if(l)o.push('<p>'+inline(l)+'</p>');i++;continue;
+   }
+   if(!l||/^\[image\d+\]:/.test(l)||/^(\*\s*\*\s*\*|---+)$/.test(l)){i++;continue}
    if((m=l.match(/^#{3,6}\s+(.*)$/))){if(clean(m[1]))o.push('<h3>'+h(clean(m[1]))+'</h3>');i++;continue}
    if(l[0]==='|'){
     var R=[];
@@ -64,10 +71,11 @@ function parseDoc(text,key){
   s.arts.forEach(function(a){
    if(a.t==='সূত্র')return;
    var M={},K=[],st=false;
-   a.L.forEach(function(l){var m=!st&&clean(l).match(/^(তারিখ|বিভাগ|ভাগ)\s*[:ঃ：]\s*(.+)$/);if(m&&!M[m[1]])M[m[1]]=m[2];else{if(l.trim())st=true;K.push(l)}});
-   var B=body(K),id=hash(key+'|'+s.name+'|'+a.t),n=2;while(used[id])id=hash(key+'|'+s.name+'|'+a.t+'|'+n++);used[id]=1;
+   a.L.forEach(function(l){var m=!st&&clean(l).match(/^(তারিখ|বিভাগ|ভাগ|ধরন|ছবি)\s*[:ঃ：]\s*(.+)$/);if(m&&!M[m[1]])M[m[1]]=m[2];else{if(l.trim())st=true;K.push(l)}});
+   var B=body(K),pic='',F=-1;B.some(function(x,i){if(/^<figure>/.test(x)){F=i;return true}});if(F>=0)pic=B.splice(F,1)[0].match(/src="([^"]+)"/)[1];
+   var id=hash(key+'|'+s.name+'|'+a.t),n=2;while(used[id])id=hash(key+'|'+s.name+'|'+a.t+'|'+n++);used[id]=1;
    var d=(M['তারিখ']||'').split('·'),lead=B.filter(function(x){return x.slice(0,3)==='<p>'})[0]||'';
-   S.items.push({id:id,t:a.t,d:d[0].trim(),p:d.slice(1).join('·').trim(),c:M['বিভাগ']||'অন্যান্য',l:lead.replace(/<[^>]+>/g,''),b:B.join(''),s:(links[norm(a.t)]||[]).filter(function(u,i,A){return A.indexOf(u)===i})});
+   S.items.push({id:id,t:a.t,d:d[0].trim(),p:d.slice(1).join('·').trim(),c:M['বিভাগ']||'অন্যান্য',f:/কাল্পনিক/.test(M['ধরন']||''),g:pic,cap:M['ছবি']||'',l:lead.replace(/<[^>]+>/g,''),b:B.join(''),s:(links[norm(a.t)]||[]).filter(function(u,i,A){return A.indexOf(u)===i})});
   });
   return S;
  });
