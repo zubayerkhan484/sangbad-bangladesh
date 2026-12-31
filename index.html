@@ -7,19 +7,20 @@
 <meta name="description" content="১৯৪৫ থেকে আজ পর্যন্ত বাংলাদেশের গুরুত্বপূর্ণ খবরের আর্কাইভ, সূত্রসহ।">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">মূল লেখায় যান</a>
 <header>
-  <div class="top"><span id="today"></span><form id="find" role="search"><input id="fq" type="search" aria-label="খবর খুঁজুন" placeholder="খবর খুঁজুন"><button>খুঁজুন</button></form><button id="theme" type="button">গাঢ় রং</button></div>
+  <div class="top"><button id="menu" type="button" aria-haspopup="dialog" aria-controls="drawer"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 2h20M1 9h20M1 16h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>মেনু</button><span id="today"></span><form id="find" role="search"><input id="fq" type="search" aria-label="খবর খুঁজুন" placeholder="খবর খুঁজুন"><button>খুঁজুন</button></form><button id="theme" type="button">গাঢ় রং</button></div>
   <a class="brand" href="#/">সংবাদ বাংলাদেশ</a>
   <nav id="cats" aria-label="বিভাগ"></nav>
 </header>
 <div class="shell"><nav id="periods" aria-label="সময়কাল"></nav><main id="main" tabindex="-1"><p>খবর আনা হচ্ছে…</p></main></div>
+<dialog id="drawer" aria-label="মেনু"><div class="dh"><b>সংবাদ বাংলাদেশ</b><button id="shut" type="button">বন্ধ করুন</button></div><nav id="groups" aria-label="গ্রুপ ও ক্যাটাগরি"></nav></dialog>
 <div id="live"><span role="status"></span><button id="refresh" type="button">এখনই হালনাগাদ করুন</button></div>
 <footer><b>সংবাদ বাংলাদেশ</b><p>এটি ব্যক্তিগত উদ্যোগে তৈরি আর্কাইভ, কোনো সংবাদপত্র নয়। তথ্যের মূল সূত্র প্রতিটি সময়কালের "সূত্র" পাতায় আছে। "কাল্পনিক" চিহ্ন দেওয়া লেখাগুলো বানানো গল্প।</p></footer>
 <noscript>এই আর্কাইভ দেখতে JavaScript চালু থাকতে হবে।</noscript>
-<script src="docs.js"></script><script src="parse.js"></script><script src="app.js"></script>
+<script src="docs.js?v=4"></script><script src="parse.js?v=4"></script><script src="app.js?v=4"></script>
 </body>
 </html>
