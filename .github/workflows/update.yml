@@ -1,0 +1,38 @@
+name: Update from Google Docs
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download docs
+        run: |
+          while read -r key id; do
+            [ -n "$key" ] || continue
+            if curl -fsSL --retry 3 --max-time 150 -o /tmp/doc.txt "https://docs.google.com/document/d/$id/export?format=md" && grep -q '^# ' /tmp/doc.txt; then
+              mv /tmp/doc.txt "$key.txt"
+            else
+              echo "::warning::Skipped $key"
+            fi
+          done <<'LIST'
+          new-1 1_VaDoVrD3SSx7Z63HYB2w1-DFOR0Pm7H2Y7AXChC_sg
+          new-2 1Upq5eWnpGIsLt1KAvz-_xZq3rR3aKsM-AC6VZJh7Sjo
+          new-3 1dKCLSiuCwB5o5NPgTk616xKbCyBT9sVzuqnrTlLKVzE
+          2024 13OfTuEqD1I2oPwPQgsq31HUNpNY-81I4saRKf8ifBxg
+          2000 1DaEPMw-xv-m160odWn4WFnHqXrYBZEF-xnDOTQBjVfQ
+          1900 1ASEbGkLZbOn_QydYePQtbOCmaIiSfGodJYKTLZNDzOE
+          LIST
+      - name: Save changes
+        run: |
+          git add -- '*.txt'
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update from Google Docs'
+          git push
