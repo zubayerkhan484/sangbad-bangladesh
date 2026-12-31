@@ -44,3 +44,9 @@ footer{border-top:1px solid var(--line);padding:20px clamp(16px,4vw,48px);color:
  .row{grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media print{nav,header button,.pn,.tools{display:none}.shell{display:block}}
+#live{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:8px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);color:var(--mut);max-width:1240px;margin:auto}
+#live button:disabled{opacity:.55;cursor:default}
+nav h2{font:600 .94rem/1.6 "Noto Sans Bengali",sans-serif;color:var(--mut);margin:18px 0 2px;padding:0 10px}
+@media(max-width:800px){nav h2{white-space:nowrap;margin:0;align-self:center;padding:0 2px}}
+@media print{#live{display:none}}
+main:focus-visible{outline:none}
