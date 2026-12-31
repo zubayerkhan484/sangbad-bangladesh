@@ -10,7 +10,7 @@ function theme(t){root.dataset.theme=t;btn.textContent=t==='dark'?'হালক�
 var saved;try{saved=localStorage.getItem('theme')}catch(x){}
 theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 btn.onclick=function(){var t=root.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('theme',t)}catch(x){}};
-var shell=document.querySelector('.shell'),cats=document.getElementById('cats'),ORDER=['এআই','স্বাস্থ্য','পরামর্শ','রাজনীতি','আইন ও অপরাধ','অর্থনীতি','আন্তর্জাতিক','খেলাধুলা','শিক্ষা','দুর্যোগ','দুর্ঘটনা','মুক্তিযুদ্ধ','জুলাই ২০২৪','সংস্কৃতি'];
+var shell=document.querySelector('.shell'),cats=document.getElementById('cats'),ORDER=['ব্লগ','এআই','স্বাস্থ্য','পরামর্শ','রাজনীতি','আইন ও অপরাধ','অর্থনীতি','আন্তর্জাতিক','খেলাধুলা','শিক্ষা','দুর্যোগ','দুর্ঘটনা','মুক্তিযুদ্ধ','জুলাই ২০২৪','সংস্কৃতি'];
 document.getElementById('today').textContent=new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'});
 document.getElementById('find').onsubmit=function(ev){ev.preventDefault();var v=document.getElementById('fq').value;if(location.hash!=='#/all')location.hash='#/all';last=-1;st={q:v,c:'',n:40};mode='all';list(-1);main.focus({preventScroll:true});scrollTo(0,0)};
 var mode='home',R=[];
