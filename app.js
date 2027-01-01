@@ -10,7 +10,7 @@ function theme(t){root.dataset.theme=t;btn.textContent=t==='dark'?'হালক�
 var saved;try{saved=localStorage.getItem('theme')}catch(x){}
 theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 btn.onclick=function(){var t=root.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('theme',t)}catch(x){}};
-var shell=document.querySelector('.shell'),cats=document.getElementById('cats'),ORDER=['ব্লগ','এআই','স্বাস্থ্য','পরামর্শ','রাজনীতি','আইন ও অপরাধ','অর্থনীতি','আন্তর্জাতিক','খেলাধুলা','শিক্ষা','দুর্যোগ','দুর্ঘটনা','মুক্তিযুদ্ধ','জুলাই ২০২৪','সংস্কৃতি'];
+var shell=document.querySelector('.shell'),cats=document.getElementById('cats'),ORDER=['ব্লগ','এআই','স্বাস্থ্য','পরামর্শ','ইসলাম','ধর্ম ও ইতিহাস','রাজনীতি','আইন ও অপরাধ','অর্থনীতি','আন্তর্জাতিক','খেলাধুলা','শিক্ষা','দুর্যোগ','দুর্ঘটনা','মুক্তিযুদ্ধ','জুলাই ২০২৪','সংস্কৃতি'];
 document.getElementById('today').textContent=new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'});
 document.getElementById('find').onsubmit=function(ev){ev.preventDefault();var v=document.getElementById('fq').value;if(location.hash!=='#/all')location.hash='#/all';last=-1;st={q:v,c:'',n:40};mode='all';list(-1);main.focus({preventScroll:true});scrollTo(0,0)};
 var mode='home',R=[];
@@ -28,7 +28,7 @@ function drawMenu(){
  var box=function(t,b,open){return '<details'+(open?' open':'')+'><summary>'+e(t)+'</summary><ul>'+b+'</ul></details>'};
  var h='<ul class="flat"><li><a href="#/"'+(H===''||H==='#/'?' aria-current="page"':'')+'>প্রচ্ছদ</a></li>'+li('#/all','সব খবর',A.length)+'</ul><h2>বিষয়</h2>';
  groups().forEach(function(g){var u='#/g/'+encodeURIComponent(g.name),b=g.cats.map(function(c){return li('#/c/'+encodeURIComponent(c),c,cnt[c])}).join('')+(g.cats.length>1?li(u,'এই গ্রুপের সব খবর',g.cats.reduce(function(n,c){return n+cnt[c]},0)):'');h+=box(g.name,b,b.indexOf('aria-current')>-1)});
- h+='<h2>সময়</h2>';var T=[];S.forEach(function(s,i){if(!s.items.length)return;var g=T.filter(function(x){return x.n===s.group})[0];if(!g)T.push(g={n:s.group,b:''});g.b+=li('#/p/'+i,short(s.name),s.items.length)});
+ h+='<h2>সময় ও সংকলন</h2>';var T=[];S.forEach(function(s,i){if(!s.items.length)return;var g=T.filter(function(x){return x.n===s.group})[0];if(!g)T.push(g={n:s.group,b:''});g.b+=li('#/p/'+i,short(s.name),s.items.length)});
  gnav.innerHTML=h+T.map(function(g){return box(g.n,g.b,g.b.indexOf('aria-current')>-1)}).join('');
 }
 document.getElementById('menu').onclick=function(){drawMenu();drawer.showModal();drawer.scrollTop=0};
@@ -41,7 +41,7 @@ function home(){
  var lead=take(by.concat(R),1),right=take(by.concat(R),2),left=take(R.filter(function(a){return !a.g}),4),strip=take(by.concat(R),4),more=take(P,4);
  var h='<h1 class="skip">সংবাদ বাংলাদেশ</h1><div class="front"><div class="col">'+left.map(function(a){return card(a)}).join('')+'</div><div class="lead">'+lead.map(function(a){return card(a,{lead:1,text:1})}).join('')+'</div><div class="col">'+right.map(function(a){return card(a)}).join('')+'</div></div><section class="sec"><h2>আরও খবর</h2><div class="four'+(strip.concat(more).length%4?' three':'')+'">'+strip.concat(more).map(function(a){return card(a)}).join('')+'</div></section>';
  names().forEach(function(c){var L=take(R.filter(function(a){return a.c===c}),4);if(L.length>2)h+='<section class="sec"><h2><a href="#/c/'+encodeURIComponent(c)+'">'+e(c)+'</a></h2><div class="four">'+L.map(function(a){return card(a,{text:!a.g})}).join('')+'</div></section>'});
- h+='<section class="sec"><h2>সময় ধরে আর্কাইভ</h2><div class="eras">'+S.map(function(s,i){return s.items.length?'<a href="#/p/'+i+'">'+e(short(s.name))+'</a>':''}).join('')+'</div></section>';
+ h+='<section class="sec"><h2>সময় ধরে আর্কাইভ</h2><div class="eras">'+S.map(function(s,i){return s.items.length&&s.key!=='islam'?'<a href="#/p/'+i+'">'+e(short(s.name))+'</a>':''}).join('')+'</div></section>';
  main.innerHTML=h;
 }
 function drawNav(cur){
@@ -100,7 +100,7 @@ function build(){
   s.items.forEach(function(a){a.k=k;a.x=norm([a.t,a.d,a.p,a.c,a.b.replace(/<[^>]+>/g,' ')].join(' '));A.push(a);byId[a.id]=a});
  })});
  // নতুন ডক যেমন আছে তেমন, পুরোনো আর্কাইভ শেষের খবর আগে
- var N=[],O=[];DOCS.forEach(function(d){var I=[];S.forEach(function(s){if(s.key===d.key)I=I.concat(s.items)});/^new/.test(d.key)?N=N.concat(I):O=O.concat(I.slice().reverse())});R=N.concat(O);
+ var N=[],O=[];DOCS.forEach(function(d){var I=[];S.forEach(function(s){if(s.key===d.key)I=I.concat(s.items)});/^new/.test(d.key)?N=N.concat(I):O=O.concat(d.key==='islam'?I:I.slice().reverse())});R=N.concat(O);
 }
 var sig=function(x){return JSON.stringify(x,function(k,v){return k==='k'||k==='x'?undefined:v})};
 function count(x){return x.reduce(function(n,s){return n+s.items.length},0)}

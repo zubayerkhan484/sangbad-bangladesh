@@ -5,13 +5,15 @@ var DOCS=[
  {key:'new-3',group:'নতুন সংবাদ',id:'1dKCLSiuCwB5o5NPgTk616xKbCyBT9sVzuqnrTlLKVzE'},
  {key:'2024',group:'২০২৪ থেকে ২০২৬',id:'13OfTuEqD1I2oPwPQgsq31HUNpNY-81I4saRKf8ifBxg'},
  {key:'2000',group:'২০০০ থেকে ২০২৩',id:'1DaEPMw-xv-m160odWn4WFnHqXrYBZEF-xnDOTQBjVfQ'},
- {key:'1900',group:'১৯৪৫ থেকে ১৯৯৯',id:'1ASEbGkLZbOn_QydYePQtbOCmaIiSfGodJYKTLZNDzOE'}
+ {key:'1900',group:'১৯৪৫ থেকে ১৯৯৯',id:'1ASEbGkLZbOn_QydYePQtbOCmaIiSfGodJYKTLZNDzOE'},
+ {key:'islam',group:'ইসলাম ও ধর্ম',id:'1ycSIwZ6DlsKaP4aQ2RB1GM1TRBH3YSkFO1AvGGeLo8s'}
 ];
 
 // তিন দাগের মেনুর গ্রুপ ও ক্যাটাগরি। ডকের "বিভাগ:" লাইনের নামের সঙ্গে হুবহু মিলতে হবে।
 // এখানে নেই এমন বিভাগ নিজে থেকেই "অন্যান্য" গ্রুপে যায়।
 var GROUPS=[
  {name:'ব্লগ',cats:['ব্লগ']},
+ {name:'ইসলাম ও ধর্ম',cats:['ইসলাম','ধর্ম ও ইতিহাস']},
  {name:'দেশ ও রাজনীতি',cats:['রাজনীতি','আইন ও অপরাধ','পাহাড়']},
  {name:'অর্থনীতি ও বিশ্ব',cats:['অর্থনীতি','আন্তর্জাতিক']},
  {name:'ইতিহাস',cats:['মুক্তিযুদ্ধ','জুলাই ২০২৪']},
